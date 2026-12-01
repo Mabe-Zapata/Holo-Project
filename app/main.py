@@ -6,6 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.deps import obtener_cola
+from app.api.errores import registrar_manejadores_de_errores
 from app.api.routes import chat, consentimiento, resumen, salud, tratante
 from app.core.config import obtener_configuracion
 from app.core.logging import configurar_registros
@@ -53,6 +54,7 @@ def crear_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+    registrar_manejadores_de_errores(app)
     app.include_router(salud.router)
     app.include_router(consentimiento.router)
     app.include_router(chat.router)
