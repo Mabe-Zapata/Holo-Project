@@ -8,7 +8,7 @@ MSG_LARGO = "El mensaje no puede superar los 2000 caracteres."
 
 
 def _mensajes(respuesta) -> str:
-    return " ".join(str(e.get("msg", "")) for e in respuesta.json()["detail"])
+    return respuesta.json()["error"]["mensaje"]
 
 
 @pytest.mark.parametrize(

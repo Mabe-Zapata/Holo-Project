@@ -139,7 +139,9 @@ def test_contenido_invalido_del_proveedor_devuelve_503(cliente, contenido):
     cliente.post("/consentimiento", json={"mayor_de_edad": True, "acepta": True}, headers=headers)
     respuesta = cliente.post("/chat", json={"texto": "hola"}, headers=headers)
     assert respuesta.status_code == 503
-    assert respuesta.json()["detail"] == "El asistente no está disponible en este momento."
+    assert (
+        respuesta.json()["error"]["mensaje"] == "El asistente no está disponible en este momento."
+    )
     historial = cliente.get("/chat/historial", headers=headers).json()
     assert [m["autor"] for m in historial] == ["usuario"]
 
@@ -180,7 +182,9 @@ def test_configuracion_incompleta_devuelve_503_generico(cliente, proveedor_sin_c
     cliente.post("/consentimiento", json={"mayor_de_edad": True, "acepta": True}, headers=headers)
     respuesta = cliente.post("/chat", json={"texto": "hola"}, headers=headers)
     assert respuesta.status_code == 503
-    assert respuesta.json()["detail"] == "El asistente no está disponible en este momento."
+    assert (
+        respuesta.json()["error"]["mensaje"] == "El asistente no está disponible en este momento."
+    )
     assert "HOLO_LLM" not in respuesta.text
 
 

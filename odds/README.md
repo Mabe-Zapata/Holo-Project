@@ -34,19 +34,20 @@ En la primera entrega no existe inicio de sesión. Todas las peticiones, excepto
 
 ### Errores
 
-Todos los errores tienen la misma forma:
+Todos los errores tienen la misma forma, también los 422 de validación y los 500 inesperados:
 
 ```json
-{ "detail": "Descripción del error." }
+{ "error": { "codigo": "prohibido", "mensaje": "Esta cuenta no conversa con el asistente." } }
 ```
 
-| Código | Significado |
-| --- | --- |
-| 400 | La petición es válida en su forma, pero no cumple una regla del sistema |
+`codigo` es un identificador estable para que la app decida qué mostrar; `mensaje` es el texto para la persona. Un 500 nunca expone el detalle técnico: solo el mensaje genérico, y el detalle queda en los registros.
+
+| 400 | La petición es válida en su forma, pero no cumple una regla del sistema (`codigo` `solicitud_invalida`) |
 | 401 | La cabecera `X-Usuario-Id` no corresponde a una cuenta conocida |
 | 403 | La cuenta no tiene permiso para la operación |
 | 404 | El recurso solicitado no existe |
-| 422 | El cuerpo o las cabeceras no cumplen el esquema; `detail` contiene una lista con el campo y el motivo |
+| 422 | El cuerpo o las cabeceras no cumplen el esquema; `mensaje` indica el campo y el motivo |
+| 500 | Error inesperado del servidor; `codigo` es `error_interno` |
 | 501 | El endpoint está definido, pero aún no implementado |
 
 ## Especificación OpenAPI

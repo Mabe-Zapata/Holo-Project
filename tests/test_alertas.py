@@ -176,7 +176,7 @@ def test_tratante_sin_vinculo_recibe_403(cliente, monkeypatch):
     respuesta = cliente.get("/tratante/paciente", headers=cabecera("otro_tratante"))
 
     assert respuesta.status_code == 403
-    assert respuesta.json()["detail"] == "No tienes un paciente vinculado."
+    assert respuesta.json()["error"]["mensaje"] == "No tienes un paciente vinculado."
 
 
 def test_cuenta_desconocida_recibe_401_en_la_vista(cliente):
