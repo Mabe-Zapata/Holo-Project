@@ -190,8 +190,8 @@
         "tags": [
           "resumen"
         ],
-        "summary": "Genera el resumen de los últimos siete días (RF-19)",
-        "operationId": "generar_resumen_resumen_post",
+        "summary": "Genera el resumen de los últimos siete días del paciente vinculado (RF-19, HU-17)",
+        "operationId": "generar_resumen_semanal_resumen_post",
         "parameters": [
           {
             "name": "x-usuario-id",
@@ -206,14 +206,14 @@
           }
         ],
         "responses": {
-          "200": {
+          "201": {
             "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "additionalProperties": true,
-                  "title": "Response Generar Resumen Resumen Post"
+                  "title": "Response Generar Resumen Semanal Resumen Post"
                 }
               }
             }
@@ -359,6 +359,18 @@
             "maxLength": 2000,
             "minLength": 1,
             "title": "Texto"
+          },
+          "id_evento": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{8,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id Evento"
           }
         },
         "type": "object",
@@ -532,10 +544,16 @@
             "type": "array",
             "title": "Alertas"
           },
+          "alertas_pendientes": {
+            "type": "integer",
+            "title": "Alertas Pendientes",
+            "default": 0
+          },
           "resumen": {
             "anyOf": [
               {
-                "type": "string"
+                "additionalProperties": true,
+                "type": "object"
               },
               {
                 "type": "null"
