@@ -3,7 +3,7 @@
 Cada función recibe la conexión y la transacción la abre quien llama.
 """
 
-from datetime import datetime, timezone
+from datetime import datetime
 
 from sqlalchemy import insert
 from sqlalchemy.engine import Connection
